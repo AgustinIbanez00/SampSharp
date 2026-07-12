@@ -21,6 +21,9 @@
 #include "../proxy-api.hpp"
 #include <iostream>
 
+// Full NetworkBitStream definition; the SDK only forward-declares it (lives in the network submodule)
+#include "bitstream.hpp"
+
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored                                                                                       \
@@ -861,6 +864,44 @@ PROXY(INetwork, void, disconnect, IPlayer&);
 PROXY(INetwork, void, ban, BanEntry&, Milliseconds);
 PROXY(INetwork, void, unban, BanEntry&);
 PROXY(INetwork, void, update);
+
+// network/bitstream.hpp
+PROXY(NetworkBitStream, bool, readBIT, bool&);
+PROXY(NetworkBitStream, bool, readUINT8, uint8_t&);
+PROXY(NetworkBitStream, bool, readUINT16, uint16_t&);
+PROXY(NetworkBitStream, bool, readUINT32, uint32_t&);
+PROXY(NetworkBitStream, bool, readUINT64, uint64_t&);
+PROXY(NetworkBitStream, bool, readINT8, int8_t&);
+PROXY(NetworkBitStream, bool, readINT16, int16_t&);
+PROXY(NetworkBitStream, bool, readINT32, int32_t&);
+PROXY(NetworkBitStream, bool, readINT64, int64_t&);
+PROXY(NetworkBitStream, bool, readFLOAT, float&);
+PROXY(NetworkBitStream, bool, readDOUBLE, double&);
+PROXY(NetworkBitStream, bool, readVEC2, Vector2&);
+PROXY(NetworkBitStream, bool, readVEC3, Vector3&);
+PROXY(NetworkBitStream, bool, readVEC4, Vector4&);
+PROXY(NetworkBitStream, void, writeBIT, bool);
+PROXY(NetworkBitStream, void, writeUINT8, uint8_t);
+PROXY(NetworkBitStream, void, writeUINT16, uint16_t);
+PROXY(NetworkBitStream, void, writeUINT32, uint32_t);
+PROXY(NetworkBitStream, void, writeUINT64, uint64_t);
+PROXY(NetworkBitStream, void, writeINT8, int8_t);
+PROXY(NetworkBitStream, void, writeINT16, int16_t);
+PROXY(NetworkBitStream, void, writeINT32, int32_t);
+PROXY(NetworkBitStream, void, writeINT64, int64_t);
+PROXY(NetworkBitStream, void, writeFLOAT, float);
+PROXY(NetworkBitStream, void, writeDOUBLE, double);
+PROXY(NetworkBitStream, void, writeVEC2, Vector2);
+PROXY(NetworkBitStream, void, writeVEC3, Vector3);
+PROXY(NetworkBitStream, void, writeVEC4, Vector4);
+PROXY(NetworkBitStream, void, resetReadPointer);
+PROXY(NetworkBitStream, void, resetWritePointer);
+PROXY(NetworkBitStream, void, IgnoreBits, int);
+PROXY(NetworkBitStream, int, GetReadOffset);
+PROXY(NetworkBitStream, void, SetReadOffset, int);
+PROXY(NetworkBitStream, int, GetWriteOffset);
+PROXY(NetworkBitStream, void, SetWriteOffset, int);
+PROXY(NetworkBitStream, int, GetNumberOfUnreadBits);
 
 PROXY(INetworkComponent, INetwork*, getNetwork);
 

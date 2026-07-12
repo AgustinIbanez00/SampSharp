@@ -2,3 +2,6 @@
 	path = external/sdk
 	url = https://github.com/openmultiplayer/open.mp-sdk
 	branch = master
+[submodule "src/sampsharp-component/network"]
+	path = src/sampsharp-component/network
+	url = https://github.com/openmultiplayer/open.mp-network

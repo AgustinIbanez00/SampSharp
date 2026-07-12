@@ -4,6 +4,8 @@ project(sampsharp LANGUAGES CXX VERSION 1.0.0)
 set(CMAKE_CXX_STANDARD 17)
 
 add_subdirectory("../../external/sdk" "${CMAKE_BINARY_DIR}/external/sdk")
+# network submodule provides the real NetworkBitStream definition; the SDK only forward-declares it
+add_subdirectory("network" "${CMAKE_BINARY_DIR}/network")
 include_directories(SYSTEM "../../external/dotnet")
 include_directories(SYSTEM "../../external/sdk/include")
 link_directories("../../external/dotnet")
@@ -43,6 +45,8 @@ if(MSVC)
 endif()
 
 file(GLOB_RECURSE component_source_list CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/*.hpp")
+# network sources build into OMP-Network above; exclude them so they are not compiled twice
+list(FILTER component_source_list EXCLUDE REGEX "/network/")
 
 add_library(SampSharp SHARED ${component_source_list})
 
@@ -59,6 +63,7 @@ target_compile_definitions(SampSharp PUBLIC
 if(WIN32)
 target_link_libraries(SampSharp PRIVATE
     OMP-SDK
+    OMP-Network
     dbghelp
     psapi
     $<$<CONFIG:Debug>:nethost>
@@ -68,8 +73,8 @@ target_link_libraries(SampSharp PRIVATE
 )
 else()
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-        target_link_libraries(SampSharp PRIVATE OMP-SDK nethost)
+        target_link_libraries(SampSharp PRIVATE OMP-SDK OMP-Network nethost)
     else()
-        target_link_libraries(SampSharp PRIVATE OMP-SDK ${LIBNETHOST})
-    endif() 
+        target_link_libraries(SampSharp PRIVATE OMP-SDK OMP-Network ${LIBNETHOST})
+    endif()
 endif()
